@@ -1,0 +1,210 @@
+# Sales Insight Automator
+
+Sales Insight Automator is an AI-powered web application that analyzes large sales datasets and generates executive insights automatically.
+The system processes CSV datasets, extracts key metrics, generates an AI summary using an LLM, and sends the report to the user's email.
+
+---
+
+# Features
+
+* Upload large sales datasets (CSV)
+* Automatic sales analytics
+* AI-generated executive summary
+* Email delivery of generated insights
+* FastAPI backend
+* Dockerized backend service
+* Cloud deployment
+* CI/CD ready architecture
+
+---
+
+# Tech Stack
+
+Backend
+
+* Python
+* FastAPI
+* Pandas
+* Groq LLM API
+* SMTP Email Service
+
+Frontend
+
+* HTML
+* CSS
+* JavaScript
+
+DevOps
+
+* Docker
+* GitHub
+* Render (Backend Deployment)
+* Vercel (Frontend Deployment)
+
+---
+
+# System Workflow
+
+1. User uploads a CSV dataset.
+2. Backend validates the file and email.
+3. Dataset is processed using Pandas.
+4. Sales insights are calculated:
+
+   * Total Revenue
+   * Units Sold
+   * Cancelled Orders
+   * Top Category
+   * Top Region
+5. The insights are sent to an LLM model using the Groq API.
+6. The LLM generates an executive summary.
+7. The report is returned to the frontend.
+8. The generated report is sent to the user's email.
+
+---
+
+# Project Architecture
+
+Frontend (Vercel)
+↓
+FastAPI Backend (Render)
+↓
+CSV Processing (Pandas)
+↓
+AI Summary (Groq LLM API)
+↓
+Email Delivery (SMTP)
+
+---
+
+# API Endpoint
+
+POST `/upload-data`
+
+Form Data
+
+file → CSV dataset
+email → user email address
+
+Example response:
+
+```
+{
+  "message": "File uploaded and processed successfully",
+  "insights": {
+    "total_revenue": 41973061905,
+    "total_units_sold": 52448954,
+    "cancelled_orders": 166859,
+    "top_category": "Furniture",
+    "top_region": "South"
+  },
+  "ai_summary": "Generated AI summary of the dataset..."
+}
+```
+
+---
+
+# Running Locally
+
+Clone repository
+
+```
+git clone https://github.com/yourusername/sales-insight-automator.git
+cd sales-insight-automator/backend
+```
+
+Create virtual environment
+
+```
+python -m venv venv
+```
+
+Activate environment
+
+Windows
+
+```
+venv\Scripts\activate
+```
+
+Install dependencies
+
+```
+pip install -r requirements.txt
+```
+
+Run server
+
+```
+uvicorn main:app --reload
+```
+
+Open API docs
+
+```
+http://localhost:8000/docs
+```
+
+---
+
+# Environment Variables
+
+The following environment variables are required:
+
+```
+GROQ_API_KEY=your_groq_api_key
+EMAIL_USER=your_email
+EMAIL_PASS=your_email_app_password
+```
+
+---
+
+# Deployment
+
+Backend deployed on Render
+Frontend deployed on Vercel
+
+Backend uses FastAPI and is exposed via REST API endpoints.
+
+---
+
+# Email Delivery Note
+
+The application includes a feature to send the generated AI report to the user's email using SMTP.
+
+During deployment on the Render free tier, outbound SMTP connections may be restricted by the hosting environment. Because of this limitation, email delivery may fail in the deployed production environment even though the functionality works correctly in local development.
+
+The error observed in logs is:
+
+```
+Email sending failed: [Errno 101] Network is unreachable
+```
+
+This occurs due to network restrictions on SMTP ports in the hosting platform.
+
+To enable email delivery reliably in production, a transactional email provider such as the following can be integrated:
+
+* Resend
+* SendGrid
+* Mailgun
+* Amazon SES
+
+The SMTP-based email implementation is fully functional and works correctly when running the application locally.
+
+---
+
+# Future Improvements
+
+* Replace SMTP with transactional email services
+* Add authentication system
+* Add dashboard analytics visualization
+* Implement background task queue
+* Improve UI with React or Next.js
+* Add dataset visualization charts
+
+---
+
+# Author
+
+Happy Sharma
+
+This project demonstrates backend development, AI integration, data processing, containerization, and cloud deployment.
