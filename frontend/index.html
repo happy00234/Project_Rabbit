@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sales Insight Automator</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background:#f4f6f8;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+width:400px;
+text-align:center;
+}
+
+h2{
+margin-bottom:20px;
+}
+
+input,button{
+width:100%;
+padding:10px;
+margin-top:10px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+background:#007BFF;
+color:white;
+border:none;
+cursor:pointer;
+font-weight:bold;
+}
+
+button:hover{
+background:#0056b3;
+}
+
+.result{
+margin-top:20px;
+background:#f1f1f1;
+padding:15px;
+border-radius:8px;
+text-align:left;
+}
+
+.loading{
+color:#007BFF;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Sales Insight Automator</h2>
+
+<form id="uploadForm">
+
+<input type="file" id="file" required>
+
+<input type="email" id="email" placeholder="Enter email address" required>
+
+<button type="submit">Generate AI Report</button>
+
+</form>
+
+<div id="status"></div>
+
+<div id="result" class="result" style="display:none;"></div>
+
+</div>
+
+<script>
+
+document.getElementById("uploadForm").addEventListener("submit", async function(e){
+
+e.preventDefault()
+
+let file = document.getElementById("file").files[0]
+let email = document.getElementById("email").value
+
+let formData = new FormData()
+
+formData.append("file",file)
+formData.append("email",email)
+
+let status = document.getElementById("status")
+let result = document.getElementById("result")
+
+status.innerHTML = "<p class='loading'>Processing dataset...</p>"
+result.style.display = "none"
+
+try{
+
+let response = await fetch("https://sales-insight-automator.onrender.com/upload-data", {
+
+method:"POST",
+body:formData
+
+})
+
+let data = await response.json()
+
+status.innerHTML = "Report generated and email sent successfully."
+
+result.style.display = "block"
+
+result.innerHTML = "<strong>AI Summary:</strong><br><br>" + data.ai_summary
+
+}
+
+catch(error){
+
+status.innerHTML = "Error processing request."
+
+}
+
+})
+
+</script>
+
+</body>
+</html>
